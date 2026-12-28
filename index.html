@@ -370,7 +370,7 @@ const u=DB.users.find(x=>x.u==un);if(!u||u.h!=await hash(f.p,u.salt)){toast('Use
 $('#sb').innerHTML=`<img src="${LOGO}" alt="The GWO" style="display:block;width:116px;height:116px;margin:4px auto 16px;border-radius:50%;box-shadow:0 0 0 3px #ffffff26,0 8px 20px #0007">`+NAV.filter(n=>!(u.role=='Staff'&&['fin','emp'].includes(n[0]))).map(n=>`<button data-p=${n[0]} onclick="go('${n[0]}')"><span>${n[2]}</span>${n[1]}</button>`).join('')+`<button onclick="showLogin()"><span>⎋</span>Keluar (${esc(u.nama)})</button>`;go('dash')}
 /* ===================== SINKRONISASI & LOGIN (Google Apps Script) ===================== */
 /* >>> ISI SEKALI: tempel URL Web App dari Google Apps Script (berakhiran /exec) <<< */
-const SYNC_URL='PASTE_URL_WEB_APP_DI_SINI';
+const SYNC_URL='https://script.google.com/macros/s/AKfycbxgZbWxglMnS2wH2ivGCMqZ-CqKS52IIQgRKPNkhMT5pC_q2mgcXfHw89zR3kB5TfIPvw/exec';
 const COLS=['proker','sop','venue','price','emp','client','book','tx','vendor','agency','mb','vp','agn'];
 let SES=null,SID='',SYNCING=false,SYNT=0,SOON=0,SYNEV=false,SYNMSG=['',1],ASUB=null,ATM=0,AROWS=[];
 let LASTPULL=+(()=>{try{return localStorage.getItem('gwo_lp')}catch(e){return 0}})()||0;
@@ -390,7 +390,7 @@ function collect(){
   const ch=[],cur={};
   COLS.forEach(c=>{(DB[c]||[]).forEach(x=>{const k=c+'|'+x.id,j=JSON.stringify(x);cur[k]=1;if(SYNCBASE[k]!==j)ch.push({col:c,id:x.id,json:j,deleted:0,k})})});
   Object.keys(SYNCBASE).forEach(k=>{if(!cur[k]&&!k.startsWith('meta|')){const p=k.split('|');ch.push({col:p[0],id:p.slice(1).join('|'),json:'',deleted:1,k})}});
-  const mj=JSON.stringify(metaOf());if(SYNCBASE['meta|meta']!==mj)ch.push({col:'meta',id:'meta',json:mj,deleted:0,k:'meta|meta'});
+  const mj=JSON.stringify(metaOf());if(LASTPULL&&SYNCBASE['meta|meta']!==mj)ch.push({col:'meta',id:'meta',json:mj,deleted:0,k:'meta|meta'});
   return ch;
 }
 function applyRemote(it){
